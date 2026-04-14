@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Leads Issue</title>
+</head>
+<body>
+    <h1>Debug Leads Issue</h1>
+    <p>This page helps debug why bulk uploaded leads aren't showing in the leads page.</p>
+    
+    <h2>Steps to Debug:</h2>
+    <ol>
+        <li><strong>Check Supabase Dashboard:</strong>
+            <ul>
+                <li>Go to Supabase Dashboard → Table Editor → leads table</li>
+                <li>Verify that the leads were actually created</li>
+                <li>Check the <code>created_by</code> field matches your user ID</li>
+                <li>Check the <code>assigned_to</code> field</li>
+            </ul>
+        </li>
+        
+        <li><strong>Check Service Types:</strong>
+            <ul>
+                <li>Go to Supabase Dashboard → Table Editor → lead_service_types table</li>
+                <li>Verify that service types were created for the leads</li>
+                <li>Check if the service types match what the user has access to</li>
+            </ul>
+        </li>
+        
+        <li><strong>Check User Permissions:</strong>
+            <ul>
+                <li>Go to Supabase Dashboard → Table Editor → users table</li>
+                <li>Find your user record</li>
+                <li>Check the <code>service_type_access</code> field</li>
+                <li>Verify it includes the service types you're trying to create</li>
+            </ul>
+        </li>
+        
+        <li><strong>Check Browser Console:</strong>
+            <ul>
+                <li>Open browser developer tools (F12)</li>
+                <li>Go to Console tab</li>
+                <li>Look for any error messages</li>
+                <li>Look for the debug logs we added:
+                    <ul>
+                        <li>"Prepared lead data for bulk upload:"</li>
+                        <li>"Creating lead with data:"</li>
+                        <li>"Transformed leads data:"</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        
+        <li><strong>Test Manual Lead Creation:</strong>
+            <ul>
+                <li>Try creating a single lead manually using "Add Lead" button</li>
+                <li>See if it shows up immediately</li>
+                <li>If manual creation works but bulk doesn't, the issue is in bulk upload</li>
+                <li>If manual creation doesn't work, the issue is in data fetching/display</li>
+            </ul>
+        </li>
+        
+        <li><strong>Check Network Requests:</strong>
+            <ul>
+                <li>Open browser developer tools (F12)</li>
+                <li>Go to Network tab</li>
+                <li>Refresh the leads page</li>
+                <li>Look for the API call to fetch leads</li>
+                <li>Check if it returns data</li>
+                <li>Check if there are any error responses</li>
+            </ul>
+        </li>
+    </ol>
+    
+    <h2>Common Issues and Solutions:</h2>
+    
+    <h3>1. Service Type Access Issue</h3>
+    <p><strong>Problem:</strong> User doesn't have access to the service types they're creating leads for.</p>
+    <p><strong>Solution:</strong> Update user's <code>service_type_access</code> field in the users table.</p>
+    
+    <h3>2. Data Transformation Issue</h3>
+    <p><strong>Problem:</strong> Data format mismatch between what's stored and what's expected by frontend.</p>
+    <p><strong>Solution:</strong> Check the data transformation in <code>src/lib/supabase/api.ts</code> getLeads function.</p>
+    
+    <h3>3. Permission Issue</h3>
+    <p><strong>Problem:</strong> RLS policies preventing user from viewing their own leads.</p>
+    <p><strong>Solution:</strong> Check RLS policies in Supabase and user permissions.</p>
+    
+    <h3>4. Caching Issue</h3>
+    <p><strong>Problem:</strong> Frontend cache not refreshing after bulk upload.</p>
+    <p><strong>Solution:</strong> Hard refresh the page (Ctrl+F5) or clear browser cache.</p>
+    
+    <h2>Quick Fixes to Try:</h2>
+    <ol>
+        <li><strong>Hard refresh the page:</strong> Press Ctrl+F5 (Windows) or Cmd+Shift+R (Mac)</li>
+        <li><strong>Clear browser cache:</strong> Go to browser settings and clear cache</li>
+        <li><strong>Check if you're logged in as the right user</strong></li>
+        <li><strong>Try logging out and logging back in</strong></li>
+    </ol>
+    
+    <h2>SQL Queries to Run in Supabase SQL Editor:</h2>
+    
+    <h3>Check if leads were created:</h3>
+    <pre><code>SELECT * FROM leads ORDER BY created_at DESC LIMIT 10;</code></pre>
+    
+    <h3>Check lead service types:</h3>
+    <pre><code>SELECT l.name, l.email, lst.service_type 
+FROM leads l 
+JOIN lead_service_types lst ON l.id = lst.lead_id 
+ORDER BY l.created_at DESC LIMIT 10;</code></pre>
+    
+    <h3>Check user service type access:</h3>
+    <pre><code>SELECT id, name, email, role, service_type_access 
+FROM users 
+WHERE email = 'your-email@example.com';</code></pre>
+    
+    <h3>Check RLS policies:</h3>
+    <pre><code>SELECT schemaname, tablename, policyname, permissive, roles, cmd, qual 
+FROM pg_policies 
+WHERE tablename = 'leads';</code></pre>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Template Download</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <h1>Test Template Download</h1>
+    <button onclick="downloadLeadsTemplate()">Download Leads Template</button>
+    <button onclick="downloadCustomersTemplate()">Download Customers Template</button>
+
+    <script>
+        // Template data for leads
+        function getLeadsTemplate() {
+            const sampleData = [
+                {
+                    name: 'John Doe',
+                    email: 'john.doe@example.com',
+                    mobile: '9876543210',
+                    city: 'Mumbai',
+                    serviceType: 'training',
+                    leadSource: 'walk_in',
+                    referredBy: 'Jane Smith',
+                    company: 'ABC Corp',
+                    aum: 500000,
+                    assignedTo: ''
+                },
+                {
+                    name: 'Jane Smith',
+                    email: 'jane.smith@example.com',
+                    mobile: '9876543211',
+                    city: 'Delhi',
+                    serviceType: 'wealth',
+                    leadSource: 'reference',
+                    referredBy: '',
+                    company: 'XYZ Ltd',
+                    aum: 1000000,
+                    assignedTo: ''
+                }
+            ];
+
+            const instructions = [
+                'INSTRUCTIONS FOR LEADS BULK UPLOAD:',
+                '',
+                'REQUIRED COLUMNS (must be present):',
+                '• name - Full name of the lead',
+                '• email - Valid email address',
+                '• mobile - 10-15 digit mobile number',
+                '• city - City name',
+                '• serviceType - Must be one of: training, wealth, equity, insurance, mutual_funds, PMS, AIF, others',
+                '',
+                'OPTIONAL COLUMNS:',
+                '• leadSource - Either "walk_in" or "reference"',
+                '• referredBy - Name of the person who referred (if leadSource is "reference")',
+                '• company - Company name',
+                '• aum - Assets Under Management (number)',
+                '• assignedTo - User ID to assign the lead to (leave empty for auto-assignment)',
+                '',
+                'NOTES:',
+                '• Delete this instruction sheet before uploading',
+                '• Keep the header row intact',
+                '• Fill in the sample data or replace with your own data',
+                '• Ensure all required fields are filled',
+                '• Service types are case-sensitive'
+            ];
+
+            return { sampleData, instructions };
+        }
+
+        // Template data for customers
+        function getCustomersTemplate() {
+            const sampleData = [
+                {
+                    name: 'Alice Johnson',
+                    email: 'alice.johnson@example.com',
+                    mobile: '9876543212',
+                    city: 'Bangalore',
+                    serviceType: 'training',
+                    startDate: '15-01-2024',
+                    address: '123 Main Street, Bangalore',
+                    status: 'active',
+                    paymentType: 'full_payment',
+                    dob: '15-06-1990',
+                    batchNo: 'BATCH001',
+                    aum: 750000,
+                    assignedTo: '',
+                    welcomeEmail: 'true',
+                    community: 'false',
+                    calls: 'true'
+                }
+            ];
+
+            const instructions = [
+                'INSTRUCTIONS FOR CUSTOMERS BULK UPLOAD:',
+                '',
+                'REQUIRED COLUMNS (must be present):',
+                '• name - Full name of the customer',
+                '• email - Valid email address', 
+                '• mobile - 10-15 digit mobile number',
+                '• city - City name',
+                '• serviceType - Must be one of: training, wealth, equity, insurance, mutual_funds, PMS, AIF, others',
+                '• startDate - Start date in DD-MM-YYYY format (e.g., 15-01-2024)',
+                '',
+                'OPTIONAL COLUMNS:',
+                '• address - Full address',
+                '• status - Customer status (default: "active")',
+                '• paymentType - Either "full_payment" or "installment"',
+                '• dob - Date of birth in DD-MM-YYYY format',
+                '• batchNo - Batch number/identifier',
+                '• aum - Assets Under Management (number)',
+                '• assignedTo - User ID to assign the customer to (leave empty for auto-assignment)',
+                '• welcomeEmail - "true" or "false" for welcome email flag',
+                '• community - "true" or "false" for community engagement flag',
+                '• calls - "true" or "false" for calls engagement flag'
+            ];
+
+            return { sampleData, instructions };
+        }
+
+        // Function to download leads template
+        function downloadLeadsTemplate() {
+            const { sampleData, instructions } = getLeadsTemplate();
+            
+            // Create workbook
+            const workbook = XLSX.utils.book_new();
+            
+            // Create instructions sheet
+            const instructionsSheet = XLSX.utils.aoa_to_sheet(instructions.map(line => [line]));
+            XLSX.utils.book_append_sheet(workbook, instructionsSheet, 'Instructions');
+            
+            // Create data sheet with headers and sample data
+            const dataSheet = XLSX.utils.json_to_sheet(sampleData);
+            XLSX.utils.book_append_sheet(workbook, dataSheet, 'Leads Template');
+            
+            // Download file
+            XLSX.writeFile(workbook, 'leads_bulk_upload_template.xlsx');
+        }
+
+        // Function to download customers template  
+        function downloadCustomersTemplate() {
+            const { sampleData, instructions } = getCustomersTemplate();
+            
+            // Create workbook
+            const workbook = XLSX.utils.book_new();
+            
+            // Create instructions sheet
+            const instructionsSheet = XLSX.utils.aoa_to_sheet(instructions.map(line => [line]));
+            XLSX.utils.book_append_sheet(workbook, instructionsSheet, 'Instructions');
+            
+            // Create data sheet with headers and sample data
+            const dataSheet = XLSX.utils.json_to_sheet(sampleData);
+            XLSX.utils.book_append_sheet(workbook, dataSheet, 'Customers Template');
+            
+            // Download file
+            XLSX.writeFile(workbook, 'customers_bulk_upload_template.xlsx');
+        }
+    </script>
+</body>
+</html>

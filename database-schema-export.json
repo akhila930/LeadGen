@@ -1,0 +1,1697 @@
+{
+  "metadata": {
+    "extractedAt": "2025-09-30T19:05:41.048Z",
+    "supabaseUrl": "https://gqcckluwaqyxxeysldgg.supabase.co",
+    "version": "1.0.0",
+    "description": "Complete Supabase CRM Database Schema Export"
+  },
+  "tables": [
+    {
+      "table_name": "users",
+      "table_type": "BASE TABLE",
+      "row_count": 21
+    },
+    {
+      "table_name": "leads",
+      "table_type": "BASE TABLE",
+      "row_count": 57
+    },
+    {
+      "table_name": "customers",
+      "table_type": "BASE TABLE",
+      "row_count": 11
+    },
+    {
+      "table_name": "follow_ups",
+      "table_type": "BASE TABLE",
+      "row_count": 3
+    },
+    {
+      "table_name": "communication_records",
+      "table_type": "BASE TABLE",
+      "row_count": 7
+    },
+    {
+      "table_name": "renewal_history",
+      "table_type": "BASE TABLE",
+      "row_count": 1
+    },
+    {
+      "table_name": "google_tokens",
+      "table_type": "BASE TABLE",
+      "row_count": 0
+    },
+    {
+      "table_name": "service_types",
+      "table_type": "BASE TABLE",
+      "row_count": 8
+    },
+    {
+      "table_name": "lead_service_types",
+      "table_type": "BASE TABLE",
+      "row_count": 59
+    },
+    {
+      "table_name": "customer_service_types",
+      "table_type": "BASE TABLE",
+      "row_count": 12
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "users",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "users",
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "users",
+      "column_name": "email",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "table_name": "users",
+      "column_name": "role",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "table_name": "users",
+      "column_name": "position",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 5
+    },
+    {
+      "table_name": "users",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 6
+    },
+    {
+      "table_name": "users",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 7
+    },
+    {
+      "table_name": "users",
+      "column_name": "created_by_admin_id",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 8
+    },
+    {
+      "table_name": "users",
+      "column_name": "employee_creation_limit",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 9
+    },
+    {
+      "table_name": "users",
+      "column_name": "logo_url",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 10
+    },
+    {
+      "table_name": "users",
+      "column_name": "google_id",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 11
+    },
+    {
+      "table_name": "users",
+      "column_name": "permissions",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "ordinal_position": 12
+    },
+    {
+      "table_name": "users",
+      "column_name": "gmail_connected",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 13
+    },
+    {
+      "table_name": "users",
+      "column_name": "service_type_access",
+      "data_type": "array",
+      "is_nullable": "NO",
+      "ordinal_position": 14
+    },
+    {
+      "table_name": "users",
+      "column_name": "position_id",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 15
+    },
+    {
+      "table_name": "leads",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "leads",
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "leads",
+      "column_name": "email",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "table_name": "leads",
+      "column_name": "mobile",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "table_name": "leads",
+      "column_name": "city",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 5
+    },
+    {
+      "table_name": "leads",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 6
+    },
+    {
+      "table_name": "leads",
+      "column_name": "lead_status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 7
+    },
+    {
+      "table_name": "leads",
+      "column_name": "assigned_to",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 8
+    },
+    {
+      "table_name": "leads",
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 9
+    },
+    {
+      "table_name": "leads",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 10
+    },
+    {
+      "table_name": "leads",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 11
+    },
+    {
+      "table_name": "leads",
+      "column_name": "aum",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "ordinal_position": 12
+    },
+    {
+      "table_name": "leads",
+      "column_name": "company",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 13
+    },
+    {
+      "table_name": "leads",
+      "column_name": "lead_source",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 14
+    },
+    {
+      "table_name": "leads",
+      "column_name": "referred_by",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 15
+    },
+    {
+      "table_name": "leads",
+      "column_name": "last_webinar_date",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 16
+    },
+    {
+      "table_name": "leads",
+      "column_name": "income",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 17
+    },
+    {
+      "table_name": "leads",
+      "column_name": "profession",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 18
+    },
+    {
+      "table_name": "leads",
+      "column_name": "hobbies",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 19
+    },
+    {
+      "table_name": "customers",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "customers",
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "customers",
+      "column_name": "email",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "table_name": "customers",
+      "column_name": "mobile",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "table_name": "customers",
+      "column_name": "city",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 5
+    },
+    {
+      "table_name": "customers",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 6
+    },
+    {
+      "table_name": "customers",
+      "column_name": "assigned_to",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 7
+    },
+    {
+      "table_name": "customers",
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 8
+    },
+    {
+      "table_name": "customers",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 9
+    },
+    {
+      "table_name": "customers",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 10
+    },
+    {
+      "table_name": "customers",
+      "column_name": "start_date",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 11
+    },
+    {
+      "table_name": "customers",
+      "column_name": "lead_id",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 12
+    },
+    {
+      "table_name": "customers",
+      "column_name": "payment_type",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 13
+    },
+    {
+      "table_name": "customers",
+      "column_name": "payment_status",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 14
+    },
+    {
+      "table_name": "customers",
+      "column_name": "aum",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "ordinal_position": 15
+    },
+    {
+      "table_name": "customers",
+      "column_name": "next_renewal",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 16
+    },
+    {
+      "table_name": "customers",
+      "column_name": "next_review",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 17
+    },
+    {
+      "table_name": "customers",
+      "column_name": "review_remarks",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 18
+    },
+    {
+      "table_name": "customers",
+      "column_name": "batch_no",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 19
+    },
+    {
+      "table_name": "customers",
+      "column_name": "dob",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 20
+    },
+    {
+      "table_name": "customers",
+      "column_name": "address",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 21
+    },
+    {
+      "table_name": "customers",
+      "column_name": "company",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 22
+    },
+    {
+      "table_name": "customers",
+      "column_name": "engagement_flags",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "ordinal_position": 23
+    },
+    {
+      "table_name": "customers",
+      "column_name": "income",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 24
+    },
+    {
+      "table_name": "customers",
+      "column_name": "profession",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 25
+    },
+    {
+      "table_name": "customers",
+      "column_name": "hobbies",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 26
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "date",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "notes",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "next_call_date",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "lead_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 5
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "customer_id",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 6
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 7
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 8
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 9
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "is_completed",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 10
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "lead_id",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "customer_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "type",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "date",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 5
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "notes",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 6
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "duration",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 7
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "recording_url",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 8
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "created_by",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 9
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 10
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 11
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "made_by",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 12
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "recording_data",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 13
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "email_subject",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 14
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "email_body",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 15
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "remark_text",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 16
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "email_sent",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 17
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "email_message_id",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 18
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "email_in_reply_to",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 19
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "email_references",
+      "data_type": "unknown",
+      "is_nullable": "YES",
+      "ordinal_position": 20
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "is_reply",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 21
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "customer_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "date",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "amount",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 5
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "notes",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 6
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "next_renewal_date",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 7
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 8
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "ordinal_position": 9
+    },
+    {
+      "table_name": "service_types",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "service_types",
+      "column_name": "display_name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "service_types",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "table_name": "service_types",
+      "column_name": "is_active",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "table_name": "service_types",
+      "column_name": "is_paid",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 5
+    },
+    {
+      "table_name": "lead_service_types",
+      "column_name": "lead_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "lead_service_types",
+      "column_name": "service_type",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "table_name": "customer_service_types",
+      "column_name": "customer_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "table_name": "customer_service_types",
+      "column_name": "service_type",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    }
+  ],
+  "primaryKeys": [
+    {
+      "table_name": "users",
+      "column_name": "id",
+      "constraint_name": "users_pkey"
+    },
+    {
+      "table_name": "leads",
+      "column_name": "id",
+      "constraint_name": "leads_pkey"
+    },
+    {
+      "table_name": "customers",
+      "column_name": "id",
+      "constraint_name": "customers_pkey"
+    },
+    {
+      "table_name": "follow_ups",
+      "column_name": "id",
+      "constraint_name": "follow_ups_pkey"
+    },
+    {
+      "table_name": "communication_records",
+      "column_name": "id",
+      "constraint_name": "communication_records_pkey"
+    },
+    {
+      "table_name": "renewal_history",
+      "column_name": "id",
+      "constraint_name": "renewal_history_pkey"
+    },
+    {
+      "table_name": "google_tokens",
+      "column_name": "id",
+      "constraint_name": "google_tokens_pkey"
+    },
+    {
+      "table_name": "service_types",
+      "column_name": "id",
+      "constraint_name": "service_types_pkey"
+    }
+  ],
+  "foreignKeys": [
+    {
+      "source_table": "users",
+      "source_column": "id",
+      "target_table": "auth.users",
+      "target_column": "id",
+      "constraint_name": "users_id_fkey"
+    },
+    {
+      "source_table": "users",
+      "source_column": "created_by_admin_id",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "users_created_by_admin_id_fkey"
+    },
+    {
+      "source_table": "leads",
+      "source_column": "assigned_to",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "leads_assigned_to_fkey"
+    },
+    {
+      "source_table": "leads",
+      "source_column": "created_by",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "leads_created_by_fkey"
+    },
+    {
+      "source_table": "customers",
+      "source_column": "assigned_to",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "customers_assigned_to_fkey"
+    },
+    {
+      "source_table": "customers",
+      "source_column": "created_by",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "customers_created_by_fkey"
+    },
+    {
+      "source_table": "customers",
+      "source_column": "lead_id",
+      "target_table": "leads",
+      "target_column": "id",
+      "constraint_name": "customers_lead_id_fkey"
+    },
+    {
+      "source_table": "follow_ups",
+      "source_column": "lead_id",
+      "target_table": "leads",
+      "target_column": "id",
+      "constraint_name": "follow_ups_lead_id_fkey"
+    },
+    {
+      "source_table": "follow_ups",
+      "source_column": "customer_id",
+      "target_table": "customers",
+      "target_column": "id",
+      "constraint_name": "follow_ups_customer_id_fkey"
+    },
+    {
+      "source_table": "follow_ups",
+      "source_column": "created_by",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "follow_ups_created_by_fkey"
+    },
+    {
+      "source_table": "communication_records",
+      "source_column": "lead_id",
+      "target_table": "leads",
+      "target_column": "id",
+      "constraint_name": "communication_records_lead_id_fkey"
+    },
+    {
+      "source_table": "communication_records",
+      "source_column": "customer_id",
+      "target_table": "customers",
+      "target_column": "id",
+      "constraint_name": "communication_records_customer_id_fkey"
+    },
+    {
+      "source_table": "communication_records",
+      "source_column": "created_by",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "communication_records_created_by_fkey"
+    },
+    {
+      "source_table": "communication_records",
+      "source_column": "made_by",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "communication_records_made_by_fkey"
+    },
+    {
+      "source_table": "renewal_history",
+      "source_column": "customer_id",
+      "target_table": "customers",
+      "target_column": "id",
+      "constraint_name": "renewal_history_customer_id_fkey"
+    },
+    {
+      "source_table": "google_tokens",
+      "source_column": "user_id",
+      "target_table": "users",
+      "target_column": "id",
+      "constraint_name": "google_tokens_user_id_fkey"
+    },
+    {
+      "source_table": "lead_service_types",
+      "source_column": "lead_id",
+      "target_table": "leads",
+      "target_column": "id",
+      "constraint_name": "lead_service_types_lead_id_fkey"
+    },
+    {
+      "source_table": "customer_service_types",
+      "source_column": "customer_id",
+      "target_table": "customers",
+      "target_column": "id",
+      "constraint_name": "customer_service_types_customer_id_fkey"
+    }
+  ],
+  "enums": [
+    {
+      "typname": "user_role",
+      "typtype": "e",
+      "values": [
+        "developer",
+        "admin",
+        "employee",
+        "relationship_manager",
+        "operations_executive",
+        "accountant",
+        "senior_sales_manager",
+        "junior_sales_manager",
+        "manager",
+        "executive"
+      ]
+    },
+    {
+      "typname": "service_type",
+      "typtype": "e",
+      "values": [
+        "training",
+        "wealth",
+        "equity",
+        "insurance",
+        "mutual_funds",
+        "PMS",
+        "AIF",
+        "others"
+      ]
+    }
+  ],
+  "rlsPolicies": [
+    {
+      "table_name": "users",
+      "policy_name": "Users can view their own profile",
+      "policy_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "policy_name": "Developers can view all users",
+      "policy_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "policy_name": "Admins can view their subordinates",
+      "policy_type": "SELECT"
+    },
+    {
+      "table_name": "users",
+      "policy_name": "Users can update their own profile",
+      "policy_type": "UPDATE"
+    },
+    {
+      "table_name": "users",
+      "policy_name": "Developers can update any user",
+      "policy_type": "UPDATE"
+    },
+    {
+      "table_name": "users",
+      "policy_name": "Admins can update their subordinates",
+      "policy_type": "UPDATE"
+    },
+    {
+      "table_name": "users",
+      "policy_name": "Developers can create users",
+      "policy_type": "INSERT"
+    },
+    {
+      "table_name": "users",
+      "policy_name": "Admins can create employees",
+      "policy_type": "INSERT"
+    },
+    {
+      "table_name": "leads",
+      "policy_name": "Developers can access all leads",
+      "policy_type": "ALL"
+    },
+    {
+      "table_name": "leads",
+      "policy_name": "Users can view assigned/created leads",
+      "policy_type": "SELECT"
+    },
+    {
+      "table_name": "leads",
+      "policy_name": "Users can create leads",
+      "policy_type": "INSERT"
+    },
+    {
+      "table_name": "leads",
+      "policy_name": "Users can update assigned/created leads",
+      "policy_type": "UPDATE"
+    },
+    {
+      "table_name": "leads",
+      "policy_name": "Users can delete their created leads",
+      "policy_type": "DELETE"
+    },
+    {
+      "table_name": "customers",
+      "policy_name": "Developers can access all customers",
+      "policy_type": "ALL"
+    },
+    {
+      "table_name": "customers",
+      "policy_name": "Users can view assigned/created customers",
+      "policy_type": "SELECT"
+    },
+    {
+      "table_name": "customers",
+      "policy_name": "Users can create customers",
+      "policy_type": "INSERT"
+    },
+    {
+      "table_name": "customers",
+      "policy_name": "Users can update assigned/created customers",
+      "policy_type": "UPDATE"
+    },
+    {
+      "table_name": "customers",
+      "policy_name": "Users can delete their created customers",
+      "policy_type": "DELETE"
+    }
+  ],
+  "databaseFunctions": [
+    {
+      "function_name": "handle_new_user",
+      "return_type": "trigger",
+      "description": "Creates user profile when new auth user is created"
+    },
+    {
+      "function_name": "get_dashboard_stats",
+      "return_type": "json",
+      "parameters": "user_id UUID",
+      "description": "Returns dashboard statistics based on user role"
+    },
+    {
+      "function_name": "get_service_type_distribution",
+      "return_type": "json",
+      "parameters": "user_id UUID",
+      "description": "Returns service type distribution for analytics"
+    },
+    {
+      "function_name": "convert_lead_to_customer",
+      "return_type": "UUID",
+      "parameters": "lead_id UUID, customer_data JSONB, service_types service_type[]",
+      "description": "Converts a lead to customer with service types"
+    },
+    {
+      "function_name": "get_user_role",
+      "return_type": "user_role",
+      "parameters": "user_id UUID",
+      "description": "Helper function to get user role"
+    },
+    {
+      "function_name": "is_admin_of_user",
+      "return_type": "boolean",
+      "parameters": "admin_id UUID, user_id UUID",
+      "description": "Checks if user is admin of another user"
+    },
+    {
+      "function_name": "get_subordinate_ids",
+      "return_type": "UUID[]",
+      "parameters": "admin_id UUID",
+      "description": "Returns array of subordinate user IDs"
+    }
+  ],
+  "sampleData": {
+    "users": [
+      {
+        "id": "d77ac5de-bb08-4254-94d3-b363dfb4161a",
+        "name": "Test User",
+        "email": "test@example.com",
+        "role": "admin",
+        "position": null,
+        "created_at": "2025-06-06T09:43:56.972385+00:00",
+        "updated_at": "2025-06-06T09:54:38.813069+00:00",
+        "created_by_admin_id": null,
+        "employee_creation_limit": null,
+        "logo_url": null,
+        "google_id": null,
+        "permissions": {
+          "leads": {
+            "edit": "assigned",
+            "view": "assigned",
+            "assign": false,
+            "create": true,
+            "delete": "created",
+            "import": false,
+            "convert": true
+          },
+          "users": {
+            "edit": "none",
+            "view": "none",
+            "create": false,
+            "delete": false
+          },
+          "renewals": {
+            "view": "assigned",
+            "manage": "assigned"
+          },
+          "customers": {
+            "edit": "assigned",
+            "view": "assigned",
+            "assign": false,
+            "create": true,
+            "delete": "created",
+            "import": false
+          },
+          "followUps": {
+            "edit": "created",
+            "view": "assigned",
+            "create": true,
+            "delete": "created"
+          },
+          "serviceTypes": [
+            "training"
+          ],
+          "communications": {
+            "edit": "created",
+            "view": "assigned",
+            "create": true,
+            "delete": "created"
+          }
+        },
+        "gmail_connected": false,
+        "service_type_access": [
+          "training"
+        ],
+        "position_id": null
+      },
+      {
+        "id": "9e482093-7920-443f-b26b-eb478975b1b4",
+        "name": "Srihari",
+        "email": "srihari@example.com",
+        "role": "admin",
+        "position": "Administrator",
+        "created_at": "2025-06-24T14:20:22.385847+00:00",
+        "updated_at": "2025-06-25T11:15:59.139877+00:00",
+        "created_by_admin_id": null,
+        "employee_creation_limit": 10,
+        "logo_url": "https://gqcckluwaqyxxeysldgg.supabase.co/storage/v1/object/public/logos/admin-logos/9e482093-7920-443f-b26b-eb478975b1b4_1750774822414.png",
+        "google_id": null,
+        "permissions": {
+          "leads": {
+            "edit": "subordinates",
+            "view": "subordinates",
+            "assign": true,
+            "create": true,
+            "delete": "subordinates",
+            "import": true,
+            "convert": true
+          },
+          "users": {
+            "edit": "subordinates",
+            "view": "subordinates",
+            "create": true,
+            "delete": false
+          },
+          "renewals": {
+            "view": "subordinates",
+            "manage": "subordinates"
+          },
+          "customers": {
+            "edit": "subordinates",
+            "view": "subordinates",
+            "assign": true,
+            "create": true,
+            "delete": "subordinates",
+            "import": true
+          },
+          "followUps": {
+            "edit": "subordinates",
+            "view": "subordinates",
+            "create": true,
+            "delete": "subordinates"
+          },
+          "viewUsers": true,
+          "communications": {
+            "edit": "subordinates",
+            "view": "subordinates",
+            "create": true,
+            "delete": "subordinates"
+          },
+          "createEmployee": true
+        },
+        "gmail_connected": false,
+        "service_type_access": [
+          "training",
+          "wealth",
+          "insurance",
+          "PMS",
+          "equity",
+          "mutual_funds",
+          "AIF",
+          "others"
+        ],
+        "position_id": null
+      },
+      {
+        "id": "9efc8b3c-073b-427d-8ad7-f7da1e8d0859",
+        "name": "Srihari",
+        "email": "sripathi3@e.com",
+        "role": "admin",
+        "position": "Administrator",
+        "created_at": "2025-06-25T15:47:11.919201+00:00",
+        "updated_at": "2025-06-25T15:49:13.854579+00:00",
+        "created_by_admin_id": null,
+        "employee_creation_limit": 10,
+        "logo_url": "https://gqcckluwaqyxxeysldgg.supabase.co/storage/v1/object/public/logos/admin-logos/9efc8b3c-073b-427d-8ad7-f7da1e8d0859_1750866431948.png",
+        "google_id": null,
+        "permissions": {
+          "leads": {
+            "edit": "subordinates",
+            "view": "subordinates",
+            "assign": true,
+            "create": true,
+            "delete": "subordinates",
+            "import": true,
+            "convert": true
+          },
+          "users": {
+            "edit": "none",
+            "view": "subordinates",
+            "create": true,
+            "delete": false
+          },
+          "renewals": {
+            "view": "subordinates",
+            "manage": "subordinates"
+          },
+          "customers": {
+            "edit": "subordinates",
+            "view": "subordinates",
+            "assign": true,
+            "create": true,
+            "delete": "subordinates",
+            "import": true
+          },
+          "followUps": {
+            "edit": "created",
+            "view": "subordinates",
+            "create": true,
+            "delete": "created"
+          },
+          "viewUsers": true,
+          "deleteUser": false,
+          "createAdmin": false,
+          "communications": {
+            "edit": "created",
+            "view": "subordinates",
+            "create": true,
+            "delete": "created"
+          },
+          "createEmployee": true,
+          "editUserPermissions": false
+        },
+        "gmail_connected": false,
+        "service_type_access": [
+          "training"
+        ],
+        "position_id": null
+      }
+    ],
+    "leads": [
+      {
+        "id": "924a6114-736f-474a-8450-d58ca6bf2877",
+        "name": "John Doe",
+        "email": "john.doe@example.com",
+        "mobile": "9876543210",
+        "city": "Mumbai",
+        "status": "new",
+        "lead_status": "not_contacted",
+        "assigned_to": "5fd05166-b4a4-495f-b99e-ca3f664ac6a9",
+        "created_by": "3142edc8-29f5-4e31-80a8-ca3336734381",
+        "created_at": "2025-06-28T16:38:26.081841+00:00",
+        "updated_at": "2025-06-28T16:38:26.081841+00:00",
+        "aum": 500000,
+        "company": "ABC Corp",
+        "lead_source": "walk_in",
+        "referred_by": "Jane Smith",
+        "last_webinar_date": null,
+        "income": null,
+        "profession": null,
+        "hobbies": null
+      },
+      {
+        "id": "94197a78-c6e9-4b52-99ae-c2cf03212466",
+        "name": "Jane Smith",
+        "email": "jane.smith@example.com",
+        "mobile": "9876543211",
+        "city": "Delhi",
+        "status": "new",
+        "lead_status": "not_contacted",
+        "assigned_to": "5fd05166-b4a4-495f-b99e-ca3f664ac6a9",
+        "created_by": "3142edc8-29f5-4e31-80a8-ca3336734381",
+        "created_at": "2025-06-28T16:38:26.334048+00:00",
+        "updated_at": "2025-06-28T16:38:26.334048+00:00",
+        "aum": 750000,
+        "company": "XYZ Ltd",
+        "lead_source": "reference",
+        "referred_by": "John Doe",
+        "last_webinar_date": null,
+        "income": null,
+        "profession": null,
+        "hobbies": null
+      },
+      {
+        "id": "42f224de-0e8e-4de6-9ed4-0aebba93a0ce",
+        "name": "SSP Test",
+        "email": "ssp@gmail.com",
+        "mobile": "2324232324",
+        "city": "Bhilai",
+        "status": "new",
+        "lead_status": "not_contacted",
+        "assigned_to": "dd054acf-b435-42f5-a666-526922773d0d",
+        "created_by": "dd054acf-b435-42f5-a666-526922773d0d",
+        "created_at": "2025-06-28T16:37:03.396626+00:00",
+        "updated_at": "2025-07-01T07:16:02.503179+00:00",
+        "aum": null,
+        "company": "ABC Private Limited",
+        "lead_source": "reference",
+        "referred_by": "Vishwa",
+        "last_webinar_date": null,
+        "income": null,
+        "profession": null,
+        "hobbies": null
+      }
+    ],
+    "customers": [
+      {
+        "id": "be93a8f8-2b1a-4cc5-b3da-ed304cd4e845",
+        "name": "sri",
+        "email": "aswerty@qw.com",
+        "mobile": "4347985789",
+        "city": "AFJSOIF",
+        "status": "email_sent",
+        "assigned_to": "9e482093-7920-443f-b26b-eb478975b1b4",
+        "created_by": "2e789209-aad6-47ae-a326-3a69e39926c0",
+        "created_at": "2025-06-26T16:09:34.363058+00:00",
+        "updated_at": "2025-06-26T16:09:34.363058+00:00",
+        "start_date": "2025-06-26T16:09:34.363058+00:00",
+        "lead_id": null,
+        "payment_type": null,
+        "payment_status": null,
+        "aum": 1323,
+        "next_renewal": null,
+        "next_review": null,
+        "review_remarks": null,
+        "batch_no": null,
+        "dob": null,
+        "address": null,
+        "company": "GRJVPE",
+        "engagement_flags": {
+          "calls": false,
+          "community": false,
+          "welcomeEmail": false
+        },
+        "income": null,
+        "profession": null,
+        "hobbies": null
+      },
+      {
+        "id": "3c0be5fa-bd0c-49c5-aa3c-7a3cd7b35e26",
+        "name": "avsef",
+        "email": "kowebe1w425@numerobo.com",
+        "mobile": "4347185789",
+        "city": "qwerty",
+        "status": "active",
+        "assigned_to": "9efc8b3c-073b-427d-8ad7-f7da1e8d0859",
+        "created_by": "2e789209-aad6-47ae-a326-3a69e39926c0",
+        "created_at": "2025-06-26T16:11:10.041208+00:00",
+        "updated_at": "2025-06-26T16:11:10.041208+00:00",
+        "start_date": "2025-06-26T16:10:05.375+00:00",
+        "lead_id": null,
+        "payment_type": "full_payment",
+        "payment_status": null,
+        "aum": 1312,
+        "next_renewal": "2025-06-29T18:30:00+00:00",
+        "next_review": null,
+        "review_remarks": "",
+        "batch_no": "",
+        "dob": "2025-06-09T18:30:00+00:00",
+        "address": "EFWM;'GFMWE",
+        "company": "qwes",
+        "engagement_flags": {
+          "calls": false,
+          "community": false,
+          "welcomeEmail": false
+        },
+        "income": null,
+        "profession": null,
+        "hobbies": null
+      },
+      {
+        "id": "178dc6b3-e9f8-4d73-b04e-88ba17537815",
+        "name": "Mahera",
+        "email": "mahera@gmail.com",
+        "mobile": "1234567899",
+        "city": "Karnool",
+        "status": "email_sent",
+        "assigned_to": "dd054acf-b435-42f5-a666-526922773d0d",
+        "created_by": "dd054acf-b435-42f5-a666-526922773d0d",
+        "created_at": "2025-06-29T04:59:22.3345+00:00",
+        "updated_at": "2025-06-29T04:59:22.3345+00:00",
+        "start_date": "2025-06-29T04:59:22.3345+00:00",
+        "lead_id": null,
+        "payment_type": null,
+        "payment_status": null,
+        "aum": null,
+        "next_renewal": null,
+        "next_review": null,
+        "review_remarks": null,
+        "batch_no": null,
+        "dob": null,
+        "address": null,
+        "company": "Saptium",
+        "engagement_flags": {
+          "calls": false,
+          "community": false,
+          "welcomeEmail": false
+        },
+        "income": null,
+        "profession": null,
+        "hobbies": null
+      }
+    ],
+    "follow_ups": [
+      {
+        "id": "fd0dc3a7-1aba-417e-b056-3fda8dd4114a",
+        "date": "2025-08-22T10:33:19.875+00:00",
+        "notes": "zdvbxdfsgb",
+        "next_call_date": "2025-08-29T18:30:00+00:00",
+        "lead_id": "90a30e83-a73c-4447-9904-1046a8e1d912",
+        "customer_id": null,
+        "created_by": "9cdd8ceb-c66a-443d-a178-1100df22d2c4",
+        "created_at": "2025-08-22T10:33:19.972034+00:00",
+        "updated_at": "2025-08-22T10:33:19.972034+00:00",
+        "is_completed": false
+      },
+      {
+        "id": "c8b136bd-9183-414a-a968-d4caf299ba1d",
+        "date": "2025-09-30T16:43:39.496+00:00",
+        "notes": "afewqfwe",
+        "next_call_date": "2025-09-30T16:43:34.59+00:00",
+        "lead_id": "90a30e83-a73c-4447-9904-1046a8e1d912",
+        "customer_id": null,
+        "created_by": "3142edc8-29f5-4e31-80a8-ca3336734381",
+        "created_at": "2025-09-30T16:43:39.713472+00:00",
+        "updated_at": "2025-09-30T16:43:39.713472+00:00",
+        "is_completed": false
+      },
+      {
+        "id": "e99e9474-91a6-4074-814c-8c77626d41d9",
+        "date": "2025-09-30T18:16:31.245+00:00",
+        "notes": "vsvsvsvs",
+        "next_call_date": "2025-09-30T18:16:25.75+00:00",
+        "lead_id": "90a30e83-a73c-4447-9904-1046a8e1d912",
+        "customer_id": null,
+        "created_by": "0d71fe24-fcfa-4d0e-8b88-394f3d89766f",
+        "created_at": "2025-09-30T18:16:31.434031+00:00",
+        "updated_at": "2025-09-30T18:16:31.434031+00:00",
+        "is_completed": false
+      }
+    ],
+    "communication_records": [
+      {
+        "id": "3f0ba418-ef14-4776-9765-1da38a65a75f",
+        "lead_id": null,
+        "customer_id": "431d32ff-a455-405a-8a0a-cf335cf07045",
+        "type": "remark",
+        "date": "2025-06-08T13:20:15.862+00:00",
+        "notes": "qwerty12345",
+        "duration": null,
+        "recording_url": null,
+        "created_by": "3142edc8-29f5-4e31-80a8-ca3336734381",
+        "created_at": "2025-06-08T13:20:15.950446+00:00",
+        "updated_at": "2025-06-08T13:20:15.950446+00:00",
+        "made_by": null,
+        "recording_data": null,
+        "email_subject": null,
+        "email_body": null,
+        "remark_text": "qwerty12345",
+        "email_sent": false,
+        "email_message_id": null,
+        "email_in_reply_to": null,
+        "email_references": null,
+        "is_reply": false
+      },
+      {
+        "id": "cb581a50-878a-4281-be68-fc12c46fa199",
+        "lead_id": null,
+        "customer_id": "87ab3ad2-9bfb-465f-a715-b80e7f508056",
+        "type": "remark",
+        "date": "2025-06-17T10:58:13.323+00:00",
+        "notes": "qwerty",
+        "duration": null,
+        "recording_url": null,
+        "created_by": null,
+        "created_at": "2025-06-17T10:58:13.470512+00:00",
+        "updated_at": "2025-06-24T14:18:54.734917+00:00",
+        "made_by": null,
+        "recording_data": null,
+        "email_subject": null,
+        "email_body": null,
+        "remark_text": "qwerty",
+        "email_sent": false,
+        "email_message_id": null,
+        "email_in_reply_to": null,
+        "email_references": null,
+        "is_reply": false
+      },
+      {
+        "id": "825c9f7a-ace3-47e9-9daf-d76a7f1b68fb",
+        "lead_id": "c301dcc4-bd72-4fc2-bf35-00239865849e",
+        "customer_id": null,
+        "type": "remark",
+        "date": "2025-07-01T07:18:54.639+00:00",
+        "notes": "Urgent",
+        "duration": null,
+        "recording_url": null,
+        "created_by": "dd054acf-b435-42f5-a666-526922773d0d",
+        "created_at": "2025-07-01T07:18:55.134182+00:00",
+        "updated_at": "2025-07-01T07:18:55.134182+00:00",
+        "made_by": null,
+        "recording_data": null,
+        "email_subject": null,
+        "email_body": null,
+        "remark_text": "Urgent",
+        "email_sent": false,
+        "email_message_id": null,
+        "email_in_reply_to": null,
+        "email_references": null,
+        "is_reply": false
+      }
+    ],
+    "renewal_history": [
+      {
+        "id": "52c1bca6-f587-4a18-8f4b-84a9b963708b",
+        "customer_id": "87ab3ad2-9bfb-465f-a715-b80e7f508056",
+        "date": "2025-06-17T11:03:18.293+00:00",
+        "amount": 122220,
+        "status": "pending",
+        "notes": "",
+        "next_renewal_date": "2025-06-25T18:30:00+00:00",
+        "created_at": "2025-06-17T11:03:18.434184+00:00",
+        "updated_at": "2025-06-17T11:03:18.434184+00:00"
+      }
+    ],
+    "google_tokens": [],
+    "service_types": [
+      {
+        "id": "training",
+        "display_name": "Training",
+        "description": "Training services for wealth management",
+        "is_active": true,
+        "is_paid": true
+      },
+      {
+        "id": "wealth",
+        "display_name": "Wealth Management",
+        "description": "Wealth management consulting services",
+        "is_active": true,
+        "is_paid": false
+      },
+      {
+        "id": "equity",
+        "display_name": "Equity",
+        "description": "Equity investment services",
+        "is_active": true,
+        "is_paid": false
+      }
+    ],
+    "lead_service_types": [
+      {
+        "lead_id": "924a6114-736f-474a-8450-d58ca6bf2877",
+        "service_type": "training"
+      },
+      {
+        "lead_id": "94197a78-c6e9-4b52-99ae-c2cf03212466",
+        "service_type": "training"
+      },
+      {
+        "lead_id": "42f224de-0e8e-4de6-9ed4-0aebba93a0ce",
+        "service_type": "training"
+      }
+    ],
+    "customer_service_types": [
+      {
+        "customer_id": "431d32ff-a455-405a-8a0a-cf335cf07045",
+        "service_type": "training"
+      },
+      {
+        "customer_id": "431d32ff-a455-405a-8a0a-cf335cf07045",
+        "service_type": "insurance"
+      },
+      {
+        "customer_id": "87ab3ad2-9bfb-465f-a715-b80e7f508056",
+        "service_type": "training"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+id,display_name,description,is_active
+training,Training,Training services for wealth management,true
+wealth,Wealth Management,Wealth management consulting services,true
+equity,Equity,Equity investment services,true
+insurance,Insurance,Insurance advisory services,true
+mutual_funds,Mutual Funds,Mutual funds investment services,true
+PMS,Portfolio Management,Portfolio management services,true
+AIF,Alternative Investment Fund,AIF investment services,true
+others,Other Services,Miscellaneous services,true
